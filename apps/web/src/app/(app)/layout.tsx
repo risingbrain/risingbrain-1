@@ -1,4 +1,5 @@
 import { IconRail } from "@/components/shell/icon-rail";
+import { SnowCap } from "@/components/festive/snow-cap";
 import { FeedbackWidget } from "@/components/feedback/feedback-widget";
 import { getCurrentUser, getCurrentUserProfileForChrome } from "@/lib/auth/current-user";
 import { getCurrentStreak } from "@/lib/streak";
@@ -56,8 +57,16 @@ export default async function AppLayout({
           `app-scrollport` is the hook a page uses to opt OUT of that scroll and
           manage its own scrollports instead (see `[data-fills-scrollport]` in
           globals.css) — /domain's two-pane reader needs that. */}
-      <div className="app-scrollport flex min-w-0 flex-1 flex-col lg:min-h-0 lg:overflow-y-auto lg:rounded-2xl lg:border lg:border-border lg:bg-surface/20">
-        {children}
+      {/* The wrapper exists only to hold the seasonal snow cap: the scrollport
+          clips its own overflow, so snow placed inside it would be cut off.
+          Desktop only — on mobile the content isn't a floating card. */}
+      <div className="relative flex min-w-0 flex-1 flex-col lg:min-h-0">
+        <div className="hidden lg:block">
+          <SnowCap radius={16} />
+        </div>
+        <div className="app-scrollport flex min-w-0 flex-1 flex-col lg:min-h-0 lg:overflow-y-auto lg:rounded-2xl lg:border lg:border-border lg:bg-surface/20">
+          {children}
+        </div>
       </div>
 
       {/* One mount for the whole signed-in shell, so "report this" is always in

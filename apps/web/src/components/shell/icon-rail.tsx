@@ -22,6 +22,7 @@ import { LogoutButton } from "@/components/logout-button";
 import { DetailsAutoClose } from "@/components/details-auto-close";
 import { StreakBadge } from "@/components/streak-badge";
 import type { NavItem } from "@/lib/rbac";
+import { SnowCap } from "@/components/festive/snow-cap";
 
 /** Map a nav label to its icon. Falls back to a generic icon. */
 const ICONS: Record<string, LucideIcon> = {
@@ -64,7 +65,9 @@ export function IconRail({
     <>
       <DetailsAutoClose />
       {/* ===== Desktop rail (floating glass card) ===== */}
-      <aside className="glass hidden w-[76px] shrink-0 flex-col items-center gap-1 rounded-2xl py-4 lg:flex">
+      <aside className="glass relative hidden w-[76px] shrink-0 flex-col items-center gap-1 rounded-2xl py-4 lg:flex">
+        {/* Seasonal snow resting on the rail (switch: lib/festive.ts). */}
+        <SnowCap radius={16} />
         <Link
           href="/"
           aria-label="RisingBrain home"

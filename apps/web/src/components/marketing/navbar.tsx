@@ -5,6 +5,7 @@ import { LogoutButton } from "@/components/logout-button";
 import { DetailsAutoClose } from "@/components/details-auto-close";
 import { NavScroll } from "@/components/marketing/nav-scroll";
 import { StreakBadge } from "@/components/streak-badge";
+import { SnowCap } from "@/components/festive/snow-cap";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getCurrentStreak } from "@/lib/streak";
 
@@ -48,6 +49,8 @@ export async function Navbar({ user }: { user: NavUser | null }) {
       <DetailsAutoClose />
       <NavScroll />
       <nav className="nav-pill glass relative flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-[padding,box-shadow,background-color] duration-300 sm:px-6">
+        {/* Seasonal snow resting on the pill (switch: lib/festive.ts). */}
+        <SnowCap radius={16} />
         <Link href="/" className="flex items-center gap-2.5" aria-label="RisingBrain home">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-rb-green-500">
             <Brain className="h-5 w-5 text-black" strokeWidth={2.5} />
