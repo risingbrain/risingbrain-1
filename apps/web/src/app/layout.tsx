@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { COOKIES } from "@/lib/auth/constants";
 import { SessionKeepAlive } from "@/components/session-keep-alive";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { Snowfall } from "@/components/snowfall";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_KEYWORDS, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -113,6 +114,8 @@ export default async function RootLayout({
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {hasSession && <SessionKeepAlive stale={staleSession} />}
         {children}
+        {/* Seasonal winter snowfall over every page. */}
+        <Snowfall />
         {/* Google Analytics (production builds only). */}
         <GoogleAnalytics />
       </body>
