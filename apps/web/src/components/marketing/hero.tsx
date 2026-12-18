@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "./primitives";
 import { PatternRecognition } from "./pattern-recognition";
 import { HeroFireworks } from "@/components/festive/hero-fireworks";
-import { NewYearChip } from "@/components/festive/new-year-chip";
 
 /**
  * Hero.
@@ -36,9 +35,8 @@ export function Hero() {
   return (
     <Container>
       <section className="stagger relative isolate py-20 sm:py-28">
-        {/* Seasonal: fireworks behind the hero + New Year chip (switch: lib/festive.ts). */}
+        {/* Seasonal fireworks behind the hero (switch: lib/festive.ts). */}
         <HeroFireworks />
-        <NewYearChip />
         <h1 className="display-1 mx-auto max-w-4xl text-center font-bold">
           Crack your dream <span className="text-gradient">product company</span> from any college.
         </h1>

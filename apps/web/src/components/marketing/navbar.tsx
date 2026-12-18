@@ -6,6 +6,7 @@ import { DetailsAutoClose } from "@/components/details-auto-close";
 import { NavScroll } from "@/components/marketing/nav-scroll";
 import { StreakBadge } from "@/components/streak-badge";
 import { SnowCap } from "@/components/festive/snow-cap";
+import { FestiveToggle } from "@/components/festive/festive-toggle";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getCurrentStreak } from "@/lib/streak";
 
@@ -62,6 +63,7 @@ export async function Navbar({ user }: { user: NavUser | null }) {
 
         <div className="flex items-center gap-2 sm:gap-3">
           {streak !== null && <StreakBadge streak={streak} />}
+          <FestiveToggle />
           <ThemeToggle />
 
           {user ? (

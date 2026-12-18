@@ -23,6 +23,7 @@ import { DetailsAutoClose } from "@/components/details-auto-close";
 import { StreakBadge } from "@/components/streak-badge";
 import type { NavItem } from "@/lib/rbac";
 import { SnowCap } from "@/components/festive/snow-cap";
+import { FestiveToggle } from "@/components/festive/festive-toggle";
 
 /** Map a nav label to its icon. Falls back to a generic icon. */
 const ICONS: Record<string, LucideIcon> = {
@@ -106,6 +107,7 @@ export function IconRail({
 
         <div className="flex flex-col items-center gap-2">
           {streak !== null && <StreakBadge streak={streak} />}
+          <FestiveToggle />
           <ThemeToggle />
           {user ? (
             <details data-autoclose className="relative [&_summary::-webkit-details-marker]:hidden">
@@ -157,6 +159,7 @@ export function IconRail({
 
         <div className="flex items-center gap-2">
           {streak !== null && <StreakBadge streak={streak} />}
+          <FestiveToggle />
           <ThemeToggle />
           <details data-autoclose className="relative [&_summary::-webkit-details-marker]:hidden">
             <summary

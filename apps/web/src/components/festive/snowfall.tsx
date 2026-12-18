@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { festiveMotionOn, useFestiveMotion } from "./motion";
 
 /**
  * Seasonal snowfall drawn on one fixed, full-viewport canvas over every page.
@@ -22,6 +23,8 @@ import { useEffect, useRef } from "react";
  *
  * On the light theme the white parts switch to a blue-grey, where white would
  * vanish.
+ *
+ * Visitors can stop it with the snowflake button (`FestiveToggle`).
  */
 
 type Kind = "dot" | "crystal" | "spark";
@@ -106,10 +109,13 @@ function drawSpark(ctx: CanvasRenderingContext2D, r: number) {
 
 export function Snowfall() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // The visitor can stop the animation from the snowflake button.
+  const motion = useFestiveMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (!motion || !festiveMotionOn()) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -201,10 +207,11 @@ export function Snowfall() {
 
     return () => {
       stop();
+      ctx.clearRect(0, 0, w, h);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [motion]);
 
   return (
     <canvas

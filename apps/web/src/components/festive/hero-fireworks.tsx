@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { festiveMotionOn, useFestiveMotion } from "./motion";
 import { FESTIVE_SEASON } from "@/lib/festive";
 
 /**
@@ -12,6 +13,7 @@ import { FESTIVE_SEASON } from "@/lib/festive";
  * - Fills its `relative` parent and ignores pointer events.
  * - Pauses while the tab is hidden.
  * - Skipped entirely for users who prefer reduced motion.
+ * - Stops when the visitor turns the animation off (`FestiveToggle`).
  */
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; c: string };
@@ -21,10 +23,13 @@ const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 export function HeroFireworks() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // The visitor can stop the animation from the snowflake button.
+  const motion = useFestiveMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (!motion || !festiveMotionOn()) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -106,10 +111,11 @@ export function HeroFireworks() {
 
     return () => {
       stop();
+      ctx.clearRect(0, 0, w, h);
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [motion]);
 
   if (!FESTIVE_SEASON) return null;
 
