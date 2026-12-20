@@ -5,10 +5,9 @@ import { FESTIVE_SEASON } from "@/lib/festive";
 import { setFestiveMotion, useFestiveMotion } from "./motion";
 
 /**
- * Button that starts / stops the seasonal animation (falling snow and the hero
- * fireworks). It matches the theme toggle and sits beside it in the marketing
- * navbar, the app's icon rail and the mobile top bar. When stopped, the
- * snowflake is dimmed and struck through.
+ * Button that starts / stops the seasonal falling snow. It matches the theme
+ * toggle and sits beside it in the marketing navbar, the app's icon rail and
+ * the mobile top bar. When stopped, the snowflake is dimmed and struck through.
  */
 export function FestiveToggle({ className = "" }: { className?: string }) {
   const on = useFestiveMotion();

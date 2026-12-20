@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * The visitor's on/off choice for the seasonal animation (snowfall + hero
- * fireworks). It is saved in localStorage and kept in sync across every toggle
- * on the page and across tabs. Default is on.
+ * The visitor's on/off choice for the seasonal snowfall. It is saved in
+ * localStorage and kept in sync across every toggle on the page and across
+ * tabs. Default is on.
  */
 
 const KEY = "festive-motion";

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "./primitives";
 import { PatternRecognition } from "./pattern-recognition";
-import { HeroFireworks } from "@/components/festive/hero-fireworks";
 
 /**
  * Hero.
@@ -34,9 +33,7 @@ const tracks = [
 export function Hero() {
   return (
     <Container>
-      <section className="stagger relative isolate py-20 sm:py-28">
-        {/* Seasonal fireworks behind the hero (switch: lib/festive.ts). */}
-        <HeroFireworks />
+      <section className="stagger relative py-20 sm:py-28">
         <h1 className="display-1 mx-auto max-w-4xl text-center font-bold">
           Crack your dream <span className="text-gradient">product company</span> from any college.
         </h1>

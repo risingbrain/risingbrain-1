@@ -5,7 +5,6 @@
  * of these:
  * - the snowfall
  * - the snow caps on the navbar, icon rail and content card
- * - the landing-hero fireworks
  * - the snowflake on/off button
  */
 export const FESTIVE_SEASON = true;
